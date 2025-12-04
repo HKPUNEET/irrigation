@@ -17,6 +17,10 @@ def read_serial_continuously():
     global latest_sensor
     print("Listening to Arduino on COM7...")
 
+    # Create data folder automatically
+    import os
+    os.makedirs("data", exist_ok=True)
+
     while True:
         try:
             line = ser.readline().decode().strip()
@@ -24,7 +28,6 @@ def read_serial_continuously():
             if line.startswith("{"):
                 latest_sensor = json.loads(line)
 
-                # Optional: local file save
                 with open("data/sensor.json", "w") as f:
                     json.dump(latest_sensor, f, indent=2)
 
@@ -34,6 +37,7 @@ def read_serial_continuously():
             print("Serial Error:", e)
 
         time.sleep(0.1)
+
 
 threading.Thread(target=read_serial_continuously, daemon=True).start()
 
