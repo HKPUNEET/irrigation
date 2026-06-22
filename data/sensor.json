@@ -1,4 +1,4 @@
 {
-  "temperature": 30.0,
-  "humidity": 65.4
+  "soil_moisture_raw": 665,
+  "soil_moisture_percent": 49
 }
